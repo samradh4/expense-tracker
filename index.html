@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitMate - Group Expense Splitter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>SplitMate</h1>
+        <p>Group Expense Splitter</p>
+      </div>
+      <button class="btn primary" id="addExpenseBtn">+ Add Expense</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <h2>Track shared expenses easily</h2>
+        <p>Add people, record who paid, and SplitMate will calculate who owes whom.</p>
+      </div>
+      <button class="btn secondary" id="addMemberBtn">+ Add Member</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <span>Total Spent</span>
+        <strong id="totalSpent">₹0</strong>
+      </div>
+      <div class="stat">
+        <span>Members</span>
+        <strong id="memberCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Pending Settlements</span>
+        <strong id="settlementCount">0</strong>
+      </div>
+    </section>
+
+    <section class="tabs">
+      <button class="tab active" data-tab="expenses">Expenses</button>
+      <button class="tab" data-tab="balances">Balances</button>
+      <button class="tab" data-tab="members">Members</button>
+    </section>
+
+    <section class="tab-panel active" id="expensesPanel">
+      <div class="section-title">
+        <div>
+          <h3>Expenses</h3>
+          <p>All expenses added to this group</p>
+        </div>
+      </div>
+      <div id="expenseList" class="list"></div>
+    </section>
+
+    <section class="tab-panel" id="balancesPanel">
+      <div class="section-title">
+        <div>
+          <h3>Balances</h3>
+          <p>Suggested transfers to settle the group</p>
+        </div>
+      </div>
+      <div id="balanceSummary" class="balance-summary"></div>
+      <div id="settlementList" class="list"></div>
+    </section>
+
+    <section class="tab-panel" id="membersPanel">
+      <div class="section-title">
+        <div>
+          <h3>Members</h3>
+          <p>People included in this group</p>
+        </div>
+        <button class="btn secondary small" id="addMemberBtn2">+ Add Member</button>
+      </div>
+      <div id="memberList" class="member-grid"></div>
+    </section>
+
+    <div class="bottom-actions">
+      <button class="btn text" id="resetBtn">Reset demo data</button>
+    </div>
+  </main>
+
+  <div class="modal hidden" id="expenseModal">
+    <div class="overlay" data-close="expense"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Add Expense</h3>
+        <button class="close" data-close="expense">×</button>
+      </div>
+
+      <form id="expenseForm">
+        <label>
+          Description
+          <input id="expenseTitle" required placeholder="Dinner, Cab, Tickets..." />
+        </label>
+
+        <div class="two-inputs">
+          <label>
+            Amount
+            <input id="expenseAmount" type="number" min="1" step="0.01" required placeholder="1200" />
+          </label>
+          <label>
+            Category
+            <select id="expenseCategory">
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Shopping</option>
+              <option>Tickets</option>
+              <option>Stay</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Paid By
+          <select id="paidBy"></select>
+        </label>
+
+        <fieldset>
+          <legend>Split Between</legend>
+          <div id="splitMembers" class="checks"></div>
+        </fieldset>
+
+        <button type="submit" class="btn primary full">Save Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="memberModal">
+    <div class="overlay" data-close="member"></div>
+    <div class="modal-box small-modal">
+      <div class="modal-head">
+        <h3>Add Member</h3>
+        <button class="close" data-close="member">×</button>
+      </div>
+
+      <form id="memberForm">
+        <label>
+          Name
+          <input id="memberName" required placeholder="Enter member name" />
+        </label>
+        <button type="submit" class="btn primary full">Add Member</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    <div class="container">
+      <p>ACE Project • Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
